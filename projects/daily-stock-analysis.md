@@ -10,11 +10,17 @@
 
 ## 本地部署信息（已验证运行）
 
-- **安装包保存路径**：`C:\Users\ZHOU\Downloads\daily-stock-analysis-windows-noinstall-v3.35.0.zip`
-- **本地部署目录**：`C:\EXE\daily_stock_analysis`
-- **桌面前端主程序**：`C:\EXE\daily_stock_analysis\Daily Stock Analysis.exe`
-- **内置后端引擎**：`C:\EXE\daily_stock_analysis\resources\backend\stock_analysis\stock_analysis.exe`
-- **桌面快捷方式**：`C:\Users\ZHOU\Desktop\Daily Stock Analysis.lnk`
+- **桌面端便携版**：
+  - 安装包保存路径：`C:\Users\ZHOU\Downloads\daily-stock-analysis-windows-noinstall-v3.35.0.zip`
+  - 本地部署目录：`C:\EXE\daily_stock_analysis`
+  - 主程序入口：`C:\EXE\daily_stock_analysis\Daily Stock Analysis.exe`
+  - 桌面快捷方式：`C:\Users\ZHOU\Desktop\Daily Stock Analysis.lnk`
+- **Antigravity MCP 直连与看板集成（免外部大模型 API）**：
+  - Python 源码与虚拟环境：`C:\EXE\dsa`（`.venv` Python 3.12 + `mcp 1.30.0`）
+  - Antigravity 插件目录：`C:\Users\ZHOU\.gemini\config\plugins\stock-dashboard`
+  - 本地行情缓存：`C:\EXE\dsa\data\dashboard_cache.json`
+  - 自动定时刷新：Windows 计划任务 `StockDashboardAutoRefresh`（工作日 `15:10` 收盘后及开机登录后自动静默更新行情与指标）
+  - 数据源加速优化：已将 `TENCENT_PRIORITY=0`、`BAOSTOCK_PRIORITY=1` 设为优先，规避东财直连 SSL 超时阻塞。
 
 ## 核心功能与覆盖范围
 
